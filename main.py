@@ -25,6 +25,8 @@ def main() -> None:
         output_dir.mkdir(parents=True, exist_ok=True)
         (output_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
     except OSError:
+        # Read-only /output in a local run: fall back to the working directory
+        # so the run still produces entry.txt.
         Path("entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
 
 
